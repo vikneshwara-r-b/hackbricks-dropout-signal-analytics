@@ -68,3 +68,11 @@ resources:
             notebook_path: /Users/vrajendran@presidio.com/model_fairness
             source: WORKSPACE
           environment_key: dropout_analytics_env
+
+        - task_key: gold_layer_transformations
+          depends_on:
+            - task_key: model_fairness
+          notebook_task:
+            notebook_path: /Users/vrajendran@presidio.com/gold_layer
+            source: WORKSPACE
+          environment_key: dropout_analytics_env
