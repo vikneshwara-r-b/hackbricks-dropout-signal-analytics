@@ -8,11 +8,28 @@ resources:
     dropout_analytics_ml_pipeline:
       name: dropout_analytics_ml_pipeline
 
+      environments:
+        - environment_key: default
+          spec:
+            client: "1"
+            dependencies: []
+        - environment_key: xgboost_env
+          spec:
+            client: "1"
+            dependencies:
+              - xgboost
+        - environment_key: shap_env
+          spec:
+            client: "1"
+            dependencies:
+              - shap
+
       tasks:
         - task_key: raw_to_bronze
           notebook_task:
             notebook_path: /Users/vrajendran@presidio.com/src/transformations/raw_to_bronze
             source: WORKSPACE
+          environment_key: default
 
         - task_key: bronze_to_silver
           depends_on:
@@ -20,9 +37,7 @@ resources:
           notebook_task:
             notebook_path: /Users/vrajendran@presidio.com/src/transformations/bronze_to_silver
             source: WORKSPACE
-          libraries:
-            - pypi:
-                package: scikit-learn
+          environment_key: default
 
         - task_key: model_training
           depends_on:
@@ -30,15 +45,7 @@ resources:
           notebook_task:
             notebook_path: /Users/vrajendran@presidio.com/src/transformations/model_training
             source: WORKSPACE
-          libraries:
-            - pypi:
-                package: scikit-learn
-            - pypi:
-                package: xgboost
-            - pypi:
-                package: mlflow
-            - pypi:
-                package: scipy
+          environment_key: xgboost_env
 
         - task_key: model_shap_explainer
           depends_on:
@@ -46,17 +53,7 @@ resources:
           notebook_task:
             notebook_path: /Users/vrajendran@presidio.com/src/transformations/model_shap_explainer
             source: WORKSPACE
-          libraries:
-            - pypi:
-                package: mlflow
-            - pypi:
-                package: shap
-            - pypi:
-                package: scikit-learn
-            - pypi:
-                package: seaborn
-            - pypi:
-                package: matplotlib
+          environment_key: shap_env
 
         - task_key: model_llm_explainer
           depends_on:
@@ -64,6 +61,4 @@ resources:
           notebook_task:
             notebook_path: /Users/vrajendran@presidio.com/src/transformations/model_llm_explainer
             source: WORKSPACE
-          libraries:
-            - pypi:
-                package: requests
+          environment_key: default
