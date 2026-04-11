@@ -20,6 +20,9 @@ resources:
           notebook_task:
             notebook_path: /Users/vrajendran@presidio.com/src/transformations/bronze_to_silver
             source: WORKSPACE
+          libraries:
+            - pypi:
+                package: scikit-learn
 
         - task_key: model_training
           depends_on:
@@ -27,6 +30,15 @@ resources:
           notebook_task:
             notebook_path: /Users/vrajendran@presidio.com/src/transformations/model_training
             source: WORKSPACE
+          libraries:
+            - pypi:
+                package: scikit-learn
+            - pypi:
+                package: xgboost
+            - pypi:
+                package: mlflow
+            - pypi:
+                package: scipy
 
         - task_key: model_shap_explainer
           depends_on:
@@ -34,6 +46,17 @@ resources:
           notebook_task:
             notebook_path: /Users/vrajendran@presidio.com/src/transformations/model_shap_explainer
             source: WORKSPACE
+          libraries:
+            - pypi:
+                package: mlflow
+            - pypi:
+                package: shap
+            - pypi:
+                package: scikit-learn
+            - pypi:
+                package: seaborn
+            - pypi:
+                package: matplotlib
 
         - task_key: model_llm_explainer
           depends_on:
@@ -41,3 +64,6 @@ resources:
           notebook_task:
             notebook_path: /Users/vrajendran@presidio.com/src/transformations/model_llm_explainer
             source: WORKSPACE
+          libraries:
+            - pypi:
+                package: requests
