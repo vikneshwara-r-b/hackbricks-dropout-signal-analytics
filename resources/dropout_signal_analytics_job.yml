@@ -1,0 +1,17 @@
+resources:
+  jobs:
+    dropout_signal_analytics_pipeline:
+      name: dropout_signal_analytics_pipeline
+
+      tasks:
+        - task_key: bronze_layer_ingestion
+          notebook_task:
+            notebook_path: ${workspace.file_path}/src/transformations/bronze_ingestion
+            source: WORKSPACE
+
+        - task_key: silver_layer_transformation
+          depends_on:
+            - task_key: bronze_layer_ingestion
+          notebook_task:
+            notebook_path: ${workspace.file_path}/src/transformations/silver_transformations
+            source: WORKSPACE

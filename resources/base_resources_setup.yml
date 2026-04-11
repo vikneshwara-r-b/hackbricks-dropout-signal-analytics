@@ -1,0 +1,28 @@
+resources:
+
+  catalogs:
+    dropout_signal_analytics:
+      name: dropout_signal_analytics
+      comment: "Unity Catalog for Hackbricks Dropout Signal Analytics"
+
+  schemas:
+    bronze:
+      name: bronze
+      catalog_name: ${resources.catalogs.dropout_signal_analytics.name}
+      comment: "Bronze layer - raw ingested data"
+    silver:
+      name: silver
+      catalog_name: ${resources.catalogs.dropout_signal_analytics.name}
+      comment: "Silver layer - cleaned and validated data"
+    gold:
+      name: gold
+      catalog_name: ${resources.catalogs.dropout_signal_analytics.name}
+      comment: "Gold layer - aggregated and analytics-ready data"
+
+  volumes:
+    raw_data:
+      name: raw_data
+      catalog_name: ${resources.catalogs.dropout_signal_analytics.name}
+      schema_name: ${resources.schemas.bronze.name}
+      volume_type: MANAGED
+      comment: "Managed volume for raw data files in the bronze schema"
