@@ -11,33 +11,33 @@ resources:
       tasks:
         - task_key: raw_to_bronze
           notebook_task:
-            notebook_path: ${workspace.file_path}/src/transformations/raw_to_bronze
+            notebook_path: /Users/vrajendran@presidio.com/src/transformations/raw_to_bronze
             source: WORKSPACE
 
         - task_key: bronze_to_silver
           depends_on:
             - task_key: raw_to_bronze
           notebook_task:
-            notebook_path: ${workspace.file_path}/src/transformations/bronze_to_silver
+            notebook_path: /Users/vrajendran@presidio.com/src/transformations/bronze_to_silver
             source: WORKSPACE
 
         - task_key: model_training
           depends_on:
             - task_key: bronze_to_silver
           notebook_task:
-            notebook_path: ${workspace.file_path}/src/transformations/model_training
+            notebook_path: /Users/vrajendran@presidio.com/src/transformations/model_training
             source: WORKSPACE
 
         - task_key: model_shap_explainer
           depends_on:
             - task_key: model_training
           notebook_task:
-            notebook_path: ${workspace.file_path}/src/transformations/model_shap_explainer
+            notebook_path: /Users/vrajendran@presidio.com/src/transformations/model_shap_explainer
             source: WORKSPACE
 
         - task_key: model_llm_explainer
           depends_on:
             - task_key: model_shap_explainer
           notebook_task:
-            notebook_path: ${workspace.file_path}/src/transformations/model_llm_explainer
+            notebook_path: /Users/vrajendran@presidio.com/src/transformations/model_llm_explainer
             source: WORKSPACE
