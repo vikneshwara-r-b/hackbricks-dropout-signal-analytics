@@ -27,7 +27,7 @@ resources:
       tasks:
         - task_key: raw_to_bronze
           notebook_task:
-            notebook_path: /Users/vrajendran@presidio.com/src/transformations/raw_to_bronze
+            notebook_path: /Users/vrajendran@presidio.com/raw_to_bronze
             source: WORKSPACE
           environment_key: default
 
@@ -35,7 +35,7 @@ resources:
           depends_on:
             - task_key: raw_to_bronze
           notebook_task:
-            notebook_path: /Users/vrajendran@presidio.com/src/transformations/bronze_to_silver
+            notebook_path: /Users/vrajendran@presidio.com/bronze_to_silver
             source: WORKSPACE
           environment_key: default
 
@@ -43,7 +43,7 @@ resources:
           depends_on:
             - task_key: bronze_to_silver
           notebook_task:
-            notebook_path: /Users/vrajendran@presidio.com/src/transformations/model_training
+            notebook_path: /Users/vrajendran@presidio.com/model_training
             source: WORKSPACE
           environment_key: xgboost_env
 
@@ -51,7 +51,7 @@ resources:
           depends_on:
             - task_key: model_training
           notebook_task:
-            notebook_path: /Users/vrajendran@presidio.com/src/transformations/model_shap_explainer
+            notebook_path: /Users/vrajendran@presidio.com/model_shap_explainer
             source: WORKSPACE
           environment_key: shap_env
 
@@ -59,6 +59,6 @@ resources:
           depends_on:
             - task_key: model_shap_explainer
           notebook_task:
-            notebook_path: /Users/vrajendran@presidio.com/src/transformations/model_llm_explainer
+            notebook_path: /Users/vrajendran@presidio.com/model_llm_explainer
             source: WORKSPACE
           environment_key: default
