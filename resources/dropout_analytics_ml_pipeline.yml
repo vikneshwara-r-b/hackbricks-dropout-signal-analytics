@@ -67,4 +67,4 @@ resources:
           notebook_task:
             notebook_path: /Users/vrajendran@presidio.com/model_fairness
             source: WORKSPACE
-          environment_key: default
+          environment_key: dropout_analytics_env
