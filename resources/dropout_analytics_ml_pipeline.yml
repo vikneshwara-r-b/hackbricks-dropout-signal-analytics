@@ -1,0 +1,78 @@
+# Databricks Asset Bundle - Job Resource Definition
+# Pipeline: dropout_analytics_ml_pipeline
+# Description: End-to-end ML pipeline for student dropout signal analytics
+#   Raw ingestion → Feature engineering → Model training → SHAP explainability → LLM explanations
+
+resources:
+  jobs:
+    dropout_analytics_ml_pipeline:
+      name: dropout_analytics_ml_pipeline
+
+      environments:
+        - environment_key: default
+          spec:
+            client: "5"
+            dependencies: []
+        - environment_key: dropout_analytics_env
+          spec:
+            client: "5"
+            dependencies:
+              - xgboost
+              - mlflow
+              - shap
+              - fairlearn
+
+      tasks:
+        - task_key: raw_to_bronze
+          notebook_task:
+            notebook_path: /Users/vrajendran@presidio.com/raw_to_bronze
+            source: WORKSPACE
+          environment_key: default
+
+        - task_key: bronze_to_silver
+          depends_on:
+            - task_key: raw_to_bronze
+          notebook_task:
+            notebook_path: /Users/vrajendran@presidio.com/bronze_to_silver
+            source: WORKSPACE
+          environment_key: default
+
+        - task_key: model_training
+          depends_on:
+            - task_key: bronze_to_silver
+          notebook_task:
+            notebook_path: /Users/vrajendran@presidio.com/model_training
+            source: WORKSPACE
+          environment_key: dropout_analytics_env
+
+        - task_key: model_shap_explainer
+          depends_on:
+            - task_key: model_training
+          notebook_task:
+            notebook_path: /Users/vrajendran@presidio.com/model_shap_explainer_new
+            source: WORKSPACE
+          environment_key: dropout_analytics_env
+
+        - task_key: model_llm_explainer
+          depends_on:
+            - task_key: model_shap_explainer
+          notebook_task:
+            notebook_path: /Users/vrajendran@presidio.com/model_llm_explainer_new
+            source: WORKSPACE
+          environment_key: default
+        
+        - task_key: model_fairness
+          depends_on:
+            - task_key: model_llm_explainer
+          notebook_task:
+            notebook_path: /Users/vrajendran@presidio.com/model_fairness
+            source: WORKSPACE
+          environment_key: dropout_analytics_env
+
+        - task_key: gold_layer_transformations
+          depends_on:
+            - task_key: model_fairness
+          notebook_task:
+            notebook_path: /Users/vrajendran@presidio.com/gold_layer
+            source: WORKSPACE
+          environment_key: dropout_analytics_env
